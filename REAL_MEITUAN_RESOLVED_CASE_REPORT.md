@@ -7,7 +7,7 @@
 - Current project anchor: `CA-20260829-UX01`
 - Original Goal anchor: `CA-20260829-AUDIT01`
 - Platform: real Meituan customer-service WebView
-- Device: OPPO `3B157G00D8M00000`
+- Device: OPPO Android 16 test device (identifier redacted)
 - Product terminal: `RESOLVED_IN_PLATFORM`
 - Terminal basis: platform confirmed that the CNY 5 balance compensation had been issued.
 
@@ -108,4 +108,3 @@ The message was inserted with `ACTION_SET_TEXT`, sent through the APK-owned Acce
 ## Freeze boundary
 
 The real Case is complete. Do not send more Meituan messages, alter the successful runtime chain, rerun passed Gates, or add technical features under this milestone. Next work is limited to authorized GitHub packaging and Demo-material preparation.
-

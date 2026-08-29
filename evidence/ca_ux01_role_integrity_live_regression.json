@@ -1,7 +1,7 @@
 {
   "anchor": "CA-20260829-UX01",
   "timestamp": "2026-08-29T11:53:35+08:00",
-  "device": "OPPO 3B157G00D8M00000",
+  "device": "OPPO Android 16 test device (identifier redacted)",
   "foreground": "com.sankuai.meituan",
   "accessibility_enabled": 1,
   "executor_enabled_and_bound": true,
