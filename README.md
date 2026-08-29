@@ -49,6 +49,8 @@
 
 新增已验证的共享脑基础：`SHARED_BRAIN_MVP = PASS`。共享 Policy Contract、最小 Case Memory、Android/Sandbox Adapter、Android 真实工程 Build 与 Android Adapter runtime smoke 均已通过，同时 Planner 参数化、Case Memory 三轮更新与 RoleSafety/CaseOutcome 回归 PASS，真实消息发送为 0。**这个 PASS 只证明共享合同、最小记忆和适配层已真实构建与运行验证，不代表完整复杂多轮共享 Agent 已验证。**
 
+**代码同步状态：**上述 Shared Brain Delta 当前是在本机真实 Android 工程中完成并验证；截至本 README 更新时，公开 `master` 尚未包含全部对应实现，因此 `PUBLIC_REPO_SHARED_BRAIN_SYNC = PENDING`。提交前会以最终合并/push后的公开代码再次核验；在此之前，不把“公开仓库已包含共享脑实现”作为完成声明。
+
 ## 已验证 / 未验证边界
 
 ### 已验证
@@ -62,11 +64,12 @@
 - 真实消息发送与 Verify；
 - Need User 的证据 / 决策边界与 Resume；
 - 1 个真实美团 Case 达到 `RESOLVED_IN_PLATFORM`；
-- 共享 Policy Contract + 最小 Case Memory + Android/Sandbox Adapter 的真实 Android Build / runtime smoke。
+- 本机真实 Android 工程中的共享 Policy Contract + 最小 Case Memory + Android/Sandbox Adapter Build / runtime smoke。
 
 ### 尚未验证，不作完成声明
 
 - 完整复杂多轮共享 Consumer Agent / realistic Duel；
+- 公开 `master` 已完整同步本轮 Shared Brain Delta；
 - 拔掉数据线后仅靠手机网络完成完整 AI Planner 决策闭环；
 - 从“在等号里说一句话”到自动匹配订单、进入客服的完整一体化前半段；
 - 多个真实 Case 的稳定可重复性；
@@ -109,7 +112,7 @@
 
 这些结果证明的是**受控工程回归能力**，不能直接证明真实 Android Planner 已经能够处理所有复杂难缠客服。后续本地曾尝试构建更拟真的 Composite / Realistic Duel Arena，但人眼验收发现早期版本仍存在模板循环、双方逐轮因果耦合不足、Consumer 口吻过于 AI 化等问题，因此这些版本不作为最终已验证成果。
 
-当前已经补齐的是“同一个脑子的共享基础”：Sandbox 与真实 Android 已通过同一 Policy Contract、最小 Case Memory 语义和 Adapter 接口对齐，并在真实 Android 工程中完成 Build + Adapter runtime smoke。这解决了此前“两套完全不同 Consumer 脑子”的架构分叉风险，但**尚未证明完整复杂多轮策略本身已经共享并通过真实因果对抗**。
+当前已经补齐的是“同一个脑子的共享基础”：Sandbox 与真实 Android 已通过同一 Policy Contract、最小 Case Memory 语义和 Adapter 接口对齐，并在本机真实 Android 工程中完成 Build + Adapter runtime smoke。这解决了此前“两套完全不同 Consumer 脑子”的架构分叉风险，但**尚未证明完整复杂多轮策略本身已经共享并通过真实因果对抗**。
 
 更强的 Sandbox 证据只有在同时满足以下条件后才成立：
 
