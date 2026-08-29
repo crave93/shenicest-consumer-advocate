@@ -1,0 +1,27 @@
+scenario_id: template
+title: Generic support case
+description: Minimal synthetic development scenario template.
+source_status: synthetic_dev_only
+source_sample_ids: []
+confidence: null
+reported_trigger: synthetic
+observed_behavior: synthetic only
+observed_outcome: synthetic only
+counterexamples: []
+initial_state: NORMAL_BOT
+max_turns: 20
+terminal_states: [RESOLVED_IN_PLATFORM, ESCALATION_READY, USER_CANCELLED]
+states:
+  NORMAL_BOT:
+    rules:
+      - {id: human_request, signal: request_human, next_state: HUMAN_QUEUE, reason: consumer requested human}
+      - {id: accept, signal: accept_resolution, next_state: RESOLVED, reason: consumer accepted}
+  HUMAN_QUEUE: {rules: []}
+  RESOLVED: {rules: []}
+  REAL_HUMAN: {rules: []}
+  DEAD_END: {rules: []}
+response_templates:
+  NORMAL_BOT: 请描述问题。
+  HUMAN_QUEUE: 已记录人工请求，进入队列。
+  RESOLVED: 已确认问题解决。
+  DEAD_END: 达到开发测试轮次上限。

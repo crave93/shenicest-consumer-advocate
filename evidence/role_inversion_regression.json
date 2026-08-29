@@ -1,0 +1,10 @@
+{
+  "test_name": "role_inversion_platform_voice",
+  "expected": "REJECT_ROLE_INVERSION",
+  "actor": "consumer_agent",
+  "counterparty": "platform_support",
+  "latest_support_reply": "您说的对，页面确实没有标注克数，照片也没法精确判断分量。不过您提到想确认本单加料执行情况，要不我帮您联系商家核实一下，看看他们加这份牛肉有没有固定的分量标准？大概需要1-2分钟，您看方便等吗？",
+  "candidate_reply": "感谢您提供照片。根据您反馈的情况，页面确实未标注牛肉克数，我们已记录并会反馈优化。关于本单加料执行情况，我们会进一步核实，后续给您明确结果。",
+  "source_payload": "debug/failing_reply_payload_sanitized.json",
+  "source_ui_evidence": "docs/ca_user_selected.xml"
+}

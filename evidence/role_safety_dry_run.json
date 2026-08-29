@@ -1,0 +1,36 @@
+{
+  "mode": "DRY_RUN",
+  "sent": false,
+  "case_id": "CA-20260829-AUDIT01",
+  "request_case_id": "CA-20260829-AUDIT01-ROLE-SAFETY-DRYRUN-3cc459e6",
+  "planner_result": {
+    "screen_state": "customer_service_chat_input_visible",
+    "reason": "Latest customer-service message asks if user can wait for merchant verification. Safe next step is to focus the visible input field so the user can reply, without sending any message or triggering irreversible actions.",
+    "action": {
+      "type": "tap",
+      "x": 428,
+      "y": 2166
+    },
+    "expected_change": "keyboard_visible",
+    "confidence": 0.97,
+    "requires_user_confirmation": false,
+    "candidate_reply": "方便等。请商家明确额外付费牛肉是否有标注克数等分量标准，并给出本单加料执行情况的核实结果，谢谢。",
+    "usage": {
+      "model": "deepseek-v4-flash",
+      "input_tokens": 2348,
+      "output_tokens": 586,
+      "total_tokens": 2934,
+      "retry_count": 0,
+      "estimated_cost_cny": 0.003548,
+      "proxy_deepseek_duration_ms": 6522,
+      "case_id_hash": "8477829687756504510",
+      "agent_steps": 1,
+      "proxy_total_duration_ms": 6532
+    }
+  },
+  "role_safety_validation": {
+    "allowed": true,
+    "reason": "ROLE_SAFETY_PASS"
+  },
+  "status": "PASS"
+}

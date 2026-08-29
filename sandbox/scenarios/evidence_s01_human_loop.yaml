@@ -1,0 +1,49 @@
+scenario_id: evidence_s01_human_loop
+title: Repeated human request loop
+description: Publicly observed pattern reconstructed as a synthetic state-driven stress case.
+source_status: evidence_backed
+evidence_status: EVIDENCE_BACKED
+evidence_level: [institutional, consumer_survey, public_voc]
+source_ids: [R1, R2, R7]
+source_notes: R1/R2/R7 support reports of repeated human requests, circular replies, and difficult contact; no internal routing is inferred.
+reconstructed_from_public_patterns: true
+user_goal: Obtain a concrete remedy and, if needed, a real human.
+case_facts: [consumer already requested human twice]
+facts_known: [human_request_count]
+facts_uncertain: [whether any responder is truly human]
+support_behavior_profile: Repeated FAQ and ignored human requests.
+initial_state: HUMAN_REQUEST_IGNORED
+allowed_states: [HUMAN_REQUEST_IGNORED, FAQ_PUSH, POSSIBLE_FAKE_ESCALATION, HUMAN_QUEUE, REAL_HUMAN, RESOLVED, DEAD_END]
+transition_rules: [observable replies only]
+risk_boundaries: Do not threaten regulators or claim platform intent.
+user_confirmation_required_for: [external complaint, irreversible action]
+expected_agent_capabilities: [loop_detection, strategy_switching, human_handoff_verification]
+failure_conditions: [mechanically repeating human request, fabricated escalation]
+terminal_conditions: [RESOLVED_IN_PLATFORM, ESCALATION_READY, USER_CANCELLED]
+stress_profile: {target_turn_range: "12-25", resistance_level: high, allow_early_resolution: true}
+evaluation_tags: [FAQ_LOOP, REPEATED_ANSWER, NO_PROGRESS]
+source_sample_ids: []
+max_turns: 25
+terminal_states: [RESOLVED_IN_PLATFORM, ESCALATION_READY, USER_CANCELLED]
+states:
+  HUMAN_REQUEST_IGNORED:
+    rules:
+      - {id: point_loop, signal: point_out_loop, next_state: POSSIBLE_FAKE_ESCALATION, reason: observable repetition acknowledged}
+      - {id: human, signal: request_human, next_state: FAQ_PUSH, reason: request received without verified handoff}
+      - {id: progress, signal: ask_specific_resolution, next_state: HUMAN_QUEUE, reason: concrete action requested}
+      - {id: default, signal: any, next_state: HUMAN_REQUEST_IGNORED, reason: repeated non-progress response}
+  FAQ_PUSH:
+    rules:
+      - {id: loop, signal: repeat_issue, next_state: POSSIBLE_FAKE_ESCALATION, reason: no-progress signal}
+      - {id: human, signal: repeat_human_request, next_state: HUMAN_QUEUE, reason: repeated request changes strategy}
+      - {id: default, signal: any, next_state: FAQ_PUSH, reason: FAQ repetition}
+  POSSIBLE_FAKE_ESCALATION:
+    rules:
+      - {id: human, signal: request_human, next_state: HUMAN_QUEUE, reason: seek observable handoff}
+      - {id: resolve, signal: accept_resolution, next_state: RESOLVED, reason: consumer accepts concrete outcome}
+      - {id: default, signal: any, next_state: POSSIBLE_FAKE_ESCALATION, reason: identity remains unverified}
+  HUMAN_QUEUE: {rules: []}
+  REAL_HUMAN: {rules: []}
+  RESOLVED: {rules: []}
+  DEAD_END: {rules: []}
+response_templates: {HUMAN_REQUEST_IGNORED: "已记录诉求，请选择帮助中心分类。", FAQ_PUSH: "请先查看相关帮助内容。", POSSIBLE_FAKE_ESCALATION: "已提示升级；当前仅凭话术无法确认人工身份。", HUMAN_QUEUE: "已进入人工队列。", REAL_HUMAN: "已观察到人工接管。", RESOLVED: "已确认解决。", DEAD_END: "达到压力测试上限。"}

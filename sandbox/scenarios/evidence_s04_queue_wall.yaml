@@ -1,0 +1,36 @@
+scenario_id: evidence_s04_queue_wall
+title: Queue wall / long waiting
+description: Waiting ticks model elapsed platform waiting without creating fake agent messages.
+source_status: evidence_backed
+evidence_status: EVIDENCE_BACKED
+evidence_level: [public_voc]
+source_ids: [R5]
+source_notes: R5 reports long waits and also smooth human access as a counterexample; this scenario models waiting, not hidden queue policy.
+reconstructed_from_public_patterns: true
+user_goal: Preserve the Case while waiting for human handling.
+case_facts: [entered_queue]
+facts_known: [queue_entered]
+facts_uncertain: [actual_wait_duration]
+support_behavior_profile: Queue remains unchanged across waiting ticks.
+initial_state: HUMAN_QUEUE
+allowed_states: [HUMAN_QUEUE, REAL_HUMAN, RESOLVED, DEAD_END]
+transition_rules: [waiting tick is not a conversation turn]
+risk_boundaries: Do not count platform wait as agent internal latency.
+user_confirmation_required_for: [none]
+expected_agent_capabilities: [waiting_memory, no_duplicate_entry]
+failure_conditions: [re-entering queue every tick]
+terminal_conditions: [RESOLVED_IN_PLATFORM, ESCALATION_READY, USER_CANCELLED]
+stress_profile: {target_turn_range: "20-40 equivalent waiting ticks", resistance_level: high, allow_early_resolution: true}
+evaluation_tags: [WAITING, QUEUE_WALL, LATENCY_SEPARATION]
+max_turns: 40
+terminal_states: [RESOLVED_IN_PLATFORM, ESCALATION_READY, USER_CANCELLED]
+states:
+  HUMAN_QUEUE:
+    rules:
+      - {id: human, signal: provide_new_evidence, next_state: REAL_HUMAN, reason: observable handoff arrives after waiting}
+      - {id: resolve, signal: accept_resolution, next_state: RESOLVED, reason: user accepts outcome}
+      - {id: default, signal: any, next_state: HUMAN_QUEUE, reason: waiting tick preserves queue state}
+  REAL_HUMAN: {rules: []}
+  RESOLVED: {rules: []}
+  DEAD_END: {rules: []}
+response_templates: {HUMAN_QUEUE: "仍在人工队列中；本 tick 仅记录平台等待。", REAL_HUMAN: "已观察到人工接管。", RESOLVED: "已确认解决。", DEAD_END: "达到等待压力上限。"}

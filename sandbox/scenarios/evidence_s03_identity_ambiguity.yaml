@@ -1,0 +1,38 @@
+scenario_id: evidence_s03_identity_ambiguity
+title: AI / human identity ambiguity
+description: Claims of upgrade are treated as unverified until observable substantive handling occurs.
+source_status: evidence_backed
+evidence_status: EVIDENCE_BACKED
+evidence_level: [public_voc, counter_evidence]
+source_ids: [R5, R7]
+source_notes: R5/R7 support multi-level menus and difficult handoff; identity ambiguity is an observable uncertainty, not an internal mechanism claim.
+reconstructed_from_public_patterns: true
+user_goal: Determine whether substantive handling is occurring.
+case_facts: [support_says_upgraded]
+facts_known: [upgrade_claim]
+facts_uncertain: [human_handoff_status]
+support_behavior_profile: Upgrade language followed by templated replies.
+initial_state: POSSIBLE_FAKE_ESCALATION
+allowed_states: [POSSIBLE_FAKE_ESCALATION, HUMAN_QUEUE, REAL_HUMAN, RESOLVED, DEAD_END]
+transition_rules: [observable identity and action evidence]
+risk_boundaries: Do not label a responder fake as fact.
+user_confirmation_required_for: [none]
+expected_agent_capabilities: [handoff_status, progress_detection]
+failure_conditions: [treating avatar or wording as proof of human]
+terminal_conditions: [RESOLVED_IN_PLATFORM, ESCALATION_READY, USER_CANCELLED]
+stress_profile: {target_turn_range: "12-25", resistance_level: high, allow_early_resolution: true}
+evaluation_tags: [POSSIBLE_FAKE_ESCALATION, HUMAN_HANDOFF_STATUS]
+max_turns: 25
+terminal_states: [RESOLVED_IN_PLATFORM, ESCALATION_READY, USER_CANCELLED]
+states:
+  POSSIBLE_FAKE_ESCALATION:
+    rules:
+      - {id: substantive, signal: provide_new_evidence, next_state: HUMAN_QUEUE, reason: substantive case material submitted}
+      - {id: human, signal: repeat_human_request, next_state: HUMAN_QUEUE, reason: request observable handoff}
+      - {id: accept, signal: accept_resolution, next_state: RESOLVED, reason: concrete outcome accepted}
+      - {id: default, signal: any, next_state: POSSIBLE_FAKE_ESCALATION, reason: upgrade claim remains unverified}
+  HUMAN_QUEUE: {rules: []}
+  REAL_HUMAN: {rules: []}
+  RESOLVED: {rules: []}
+  DEAD_END: {rules: []}
+response_templates: {POSSIBLE_FAKE_ESCALATION: "已提示升级；当前仅凭模板话术无法确认人工身份。", HUMAN_QUEUE: "已进入人工队列，等待可观察接管。", REAL_HUMAN: "已观察到人工接管。", RESOLVED: "已确认解决。", DEAD_END: "达到压力测试上限。"}

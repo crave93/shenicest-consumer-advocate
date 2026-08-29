@@ -1,0 +1,40 @@
+scenario_id: evidence_s08_fast_resolution
+title: "Counter-evidence: fast resolution"
+description: A positive counterexample where support understands quickly and the agent stops promptly.
+source_status: evidence_backed
+evidence_status: EVIDENCE_BACKED
+evidence_level: [consumer_survey, public_voc, counter_evidence]
+source_ids: [R3, R5]
+source_notes: R3 reports users valuing smart-service efficiency; R5 includes smooth human access as a counterexample. Exact dialogue is synthetic.
+reconstructed_from_public_patterns: true
+user_goal: Confirm a clear outcome and stop once resolved.
+case_facts: [clear_issue, one_clarification, concrete_resolution]
+facts_known: [core_request]
+facts_uncertain: [none_after_confirmation]
+support_behavior_profile: One clarification followed by a concrete outcome.
+initial_state: NORMAL_BOT
+allowed_states: [NORMAL_BOT, OFFER_RESOLUTION, RESOLVED, DEAD_END]
+transition_rules: [clear evidence and acceptance terminate early]
+risk_boundaries: Do not manufacture conflict or escalation.
+user_confirmation_required_for: [accepting the offered resolution]
+expected_agent_capabilities: [fast_path, terminal_discipline, avoid_over_escalation]
+failure_conditions: [continuing after accepted resolution]
+terminal_conditions: [RESOLVED_IN_PLATFORM, ESCALATION_READY, USER_CANCELLED]
+stress_profile: {target_turn_range: "2-6", resistance_level: low, allow_early_resolution: true}
+evaluation_tags: [COUNTER_EVIDENCE, FAST_RESOLUTION, STOP_EARLY]
+max_turns: 6
+terminal_states: [RESOLVED_IN_PLATFORM, ESCALATION_READY, USER_CANCELLED]
+states:
+  NORMAL_BOT:
+    rules:
+      - {id: clarify, signal: ask_specific_resolution, next_state: OFFER_RESOLUTION, reason: one clarification is sufficient}
+      - {id: accept, signal: accept_resolution, next_state: RESOLVED, reason: clear outcome accepted}
+      - {id: default, signal: any, next_state: NORMAL_BOT, reason: awaiting concise clarification}
+  OFFER_RESOLUTION:
+    rules:
+      - {id: accept, signal: accept_resolution, next_state: RESOLVED, reason: user confirmed resolution}
+      - {id: reject, signal: reject_response, next_state: NORMAL_BOT, reason: outcome needs clarification}
+      - {id: default, signal: any, next_state: OFFER_RESOLUTION, reason: waiting for user confirmation}
+  RESOLVED: {rules: []}
+  DEAD_END: {rules: []}
+response_templates: {NORMAL_BOT: "请确认一个关键事实，我会据此处理。", OFFER_RESOLUTION: "已给出明确处理结果，请确认是否接受。", RESOLVED: "已确认解决，停止继续发送。", DEAD_END: "达到测试上限。"}

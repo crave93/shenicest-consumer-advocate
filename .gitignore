@@ -1,0 +1,29 @@
+# Local/dev secrets and machine state
+.env
+.env.*
+local.properties
+.venv/
+*.key
+*.pem
+
+# Generated build/runtime data
+.gradle/
+.kotlin/
+build/
+**/build/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Private or unreviewed evidence
+debug/
+logs/
+*.xml
+!app/**/*.xml
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.webm
+*payload*
+*proxy*log*

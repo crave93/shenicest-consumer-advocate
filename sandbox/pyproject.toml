@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shen-nicest-support-sandbox"
+version = "0.1.0"
+description = "PC-only adversarial stress harness for Consumer Advocate case logic"
+requires-python = ">=3.10"
+dependencies = ["fastapi>=0.100", "uvicorn>=0.23", "pyyaml>=6.0", "httpx2>=0.1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["engine*", "adapters*", "runner*", "app*"]

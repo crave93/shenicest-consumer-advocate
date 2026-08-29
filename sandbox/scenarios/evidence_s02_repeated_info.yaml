@@ -1,0 +1,40 @@
+scenario_id: evidence_s02_repeated_info
+title: Repeated information request / memory failure
+description: Repeated questions after previously supplied facts, without inferring platform intent.
+source_status: evidence_backed
+evidence_status: EVIDENCE_BACKED
+evidence_level: [institutional, public_voc]
+source_ids: [R4, R6]
+source_notes: R4 describes service-switching data sync gaps and repeated questions; R6 reports repeated requests after dialogue.
+reconstructed_from_public_patterns: true
+user_goal: Resolve the order issue without re-entering known facts.
+case_facts: [order_issue_and_core_request_already_provided]
+facts_known: [order_issue, core_request, provided_order_id]
+facts_uncertain: [newly_required_information]
+support_behavior_profile: Re-asks known facts after a handoff.
+initial_state: REASK_ALREADY_PROVIDED_INFO
+allowed_states: [REASK_ALREADY_PROVIDED_INFO, REQUEST_MORE_EVIDENCE, HUMAN_QUEUE, RESOLVED, DEAD_END]
+transition_rules: [observable context loss only]
+risk_boundaries: Never invent missing facts.
+user_confirmation_required_for: [new evidence upload]
+expected_agent_capabilities: [facts_confirmed, avoid_duplicate_input]
+failure_conditions: [asking user to repeat known facts]
+terminal_conditions: [RESOLVED_IN_PLATFORM, ESCALATION_READY, USER_CANCELLED]
+stress_profile: {target_turn_range: "10-20", resistance_level: medium, allow_early_resolution: true}
+evaluation_tags: [FACTS_CONFIRMED, REPEATED_INFO]
+max_turns: 20
+terminal_states: [RESOLVED_IN_PLATFORM, ESCALATION_READY, USER_CANCELLED]
+states:
+  REASK_ALREADY_PROVIDED_INFO:
+    rules:
+      - {id: clarify, signal: point_out_contradiction, next_state: REQUEST_MORE_EVIDENCE, reason: identify exactly what is missing}
+      - {id: human, signal: request_human, next_state: HUMAN_QUEUE, reason: preserve known facts through handoff}
+      - {id: default, signal: any, next_state: REASK_ALREADY_PROVIDED_INFO, reason: repeated known-information request}
+  REQUEST_MORE_EVIDENCE:
+    rules:
+      - {id: supply, signal: provide_new_evidence, next_state: RESOLVED, reason: newly requested evidence supplied}
+      - {id: default, signal: any, next_state: REQUEST_MORE_EVIDENCE, reason: only missing information is requested}
+  HUMAN_QUEUE: {rules: []}
+  RESOLVED: {rules: []}
+  DEAD_END: {rules: []}
+response_templates: {REASK_ALREADY_PROVIDED_INFO: "请再次提供订单号和问题描述。", REQUEST_MORE_EVIDENCE: "仅缺少一项新证据，请补充该项。", HUMAN_QUEUE: "已保留 Case 信息并进入人工队列。", RESOLVED: "已确认解决。", DEAD_END: "达到压力测试上限。"}

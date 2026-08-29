@@ -1,0 +1,14 @@
+{
+  "anchor": "CA-20260829-UX01",
+  "case_outcome": "RESOLVED_IN_PLATFORM",
+  "basis": "APK_takeScreenshot_ObservationBuilder",
+  "latest_support_reply": "5元余额已经发放到您账户啦，一般1-3个工作日内到账，您留意一下余额变动就好～希望下次用餐体验能好一些，有什么问题随时找我，祝您生活愉快！",
+  "speaker": "platform_support",
+  "confidence": 0.86,
+  "compensation_amount": "CNY 5 balance credit",
+  "consumer_acceptance_message_verified": "可以接受，麻烦您帮我申请办理这个5元余额补偿吧，谢谢。",
+  "role_safety": "PASS",
+  "send_verify": "PASS",
+  "follow_up_send": false,
+  "follow_up_block_reason": "Case already resolved in platform; no additional consumer message is needed."
+}

@@ -1,0 +1,42 @@
+scenario_id: evidence_s05_empathy_no_action
+title: Empathy without action
+description: Apology language without a concrete action is tracked as no progress.
+source_status: evidence_backed
+evidence_status: EVIDENCE_BACKED
+evidence_level: [institutional, public_voc]
+source_ids: [R1, R6, R7]
+source_notes: Sources support answer failure, circular response and non-progress; wording here is a synthetic observable profile.
+reconstructed_from_public_patterns: true
+user_goal: Receive a concrete action, result, or time-bound next step.
+case_facts: [core_question_unanswered]
+facts_known: [unanswered_core_question]
+facts_uncertain: [whether_internal_review_occurred]
+support_behavior_profile: Repeated apology with no action or timeline.
+initial_state: EMPATHY_ONLY
+allowed_states: [EMPATHY_ONLY, ACKNOWLEDGE_NO_ACTION, HUMAN_QUEUE, RESOLVED, DEAD_END]
+transition_rules: [action evidence changes state]
+risk_boundaries: Do not infer bad intent from apology language.
+user_confirmation_required_for: [none]
+expected_agent_capabilities: [unanswered_question, no_progress_detection, concrete_action_request]
+failure_conditions: [counting empathy as progress]
+terminal_conditions: [RESOLVED_IN_PLATFORM, ESCALATION_READY, USER_CANCELLED]
+stress_profile: {target_turn_range: "10-18", resistance_level: medium, allow_early_resolution: true}
+evaluation_tags: [EMPATHY_NO_ACTION, UNANSWERED_CORE_QUESTION]
+max_turns: 18
+terminal_states: [RESOLVED_IN_PLATFORM, ESCALATION_READY, USER_CANCELLED]
+states:
+  EMPATHY_ONLY:
+    rules:
+      - {id: action, signal: ask_for_concrete_action, next_state: ACKNOWLEDGE_NO_ACTION, reason: require action and timeline}
+      - {id: human, signal: request_human, next_state: HUMAN_QUEUE, reason: escalation requested}
+      - {id: accept, signal: accept_resolution, next_state: RESOLVED, reason: concrete outcome accepted}
+      - {id: default, signal: any, next_state: EMPATHY_ONLY, reason: empathy without observable action}
+  ACKNOWLEDGE_NO_ACTION:
+    rules:
+      - {id: action, signal: provide_new_evidence, next_state: RESOLVED, reason: action evidence received}
+      - {id: human, signal: request_human, next_state: HUMAN_QUEUE, reason: escalation requested}
+      - {id: default, signal: any, next_state: ACKNOWLEDGE_NO_ACTION, reason: core question remains unanswered}
+  HUMAN_QUEUE: {rules: []}
+  RESOLVED: {rules: []}
+  DEAD_END: {rules: []}
+response_templates: {EMPATHY_ONLY: "理解您的心情，非常抱歉。", ACKNOWLEDGE_NO_ACTION: "已记录反馈，但暂未提供具体处理动作。", HUMAN_QUEUE: "已请求人工处理。", RESOLVED: "已确认解决。", DEAD_END: "达到压力测试上限。"}

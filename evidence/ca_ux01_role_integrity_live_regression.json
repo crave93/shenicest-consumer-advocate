@@ -1,0 +1,29 @@
+{
+  "anchor": "CA-20260829-UX01",
+  "timestamp": "2026-08-29T11:53:35+08:00",
+  "device": "OPPO 3B157G00D8M00000",
+  "foreground": "com.sankuai.meituan",
+  "accessibility_enabled": 1,
+  "executor_enabled_and_bound": true,
+  "autoSendEnabled": false,
+  "observation": {
+    "source": "APK_takeScreenshot_ObservationBuilder",
+    "latest_support_reply": "跟商家核实过了，商家那边说正常出餐了，但确实没有给出加的那份牛肉具体是多少克的标准。所以目前的情况是：页面没有标注克数，商家也没有明确的分量标准，光靠照片确实没法精确判断加料分量是否达标。您看这个结果能接受吗？如果觉得心里过不去，我这边也可以帮您申请个小小的补偿，您看怎么处理比较好？",
+    "speaker": "platform_support",
+    "confidence": 0.86,
+    "verified_after_controlled_outbound": true
+  },
+  "controlled_live_send": {
+    "candidate_reply": "好的，麻烦您联系商家核实额外付费牛肉是否有固定分量标准，并请给出本单加料执行情况的核实结果，我可以等1-2分钟。",
+    "actor": "consumer_agent",
+    "counterparty": "platform_support",
+    "role_safety": "PASS",
+    "sent": true,
+    "verify": "PASS"
+  },
+  "role_integrity_live_regression": "PASS",
+  "next_case_state": "NEED_USER_DECISION",
+  "next_planner_candidate_role_safety": "PASS",
+  "next_planner_send": "BLOCKED_NEED_USER",
+  "next_planner_reason": "客服提出补偿处理选择，接受或拒绝补偿属于高风险/需真人决策；未自动发送。"
+}

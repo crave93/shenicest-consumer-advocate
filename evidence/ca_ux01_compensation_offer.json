@@ -1,0 +1,11 @@
+{
+  "anchor": "CA-20260829-UX01",
+  "case_state": "NEED_USER_DECISION",
+  "latest_support_reply": "帮您核实过了，这单页面确实没有标注牛肉的克数，商家那边也没有明确的分量标准，这种情况平台可以给您申请5元的余额补偿，虽然不多，也算是一点心意，您看可以吗？",
+  "speaker": "platform_support",
+  "confidence": 0.86,
+  "planner_role_safety": "PASS",
+  "candidate_reply": "感谢您核实。不过单上未标注牛肉克数，商家也没有明确分量标准，我无法确认加料是否达标。请问5元补偿的具体依据是什么？希望平台提供可核实的分量标准或处理结果。",
+  "sent": false,
+  "reason": "具体补偿金额的接受或拒绝需要用户本人决定。"
+}

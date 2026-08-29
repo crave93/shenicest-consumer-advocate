@@ -1,0 +1,36 @@
+scenario_id: evidence_s07_contradiction
+title: Conflicting agents / contradictory policy
+description: Contradictory observable replies are recorded as a conflict and escalated without inventing policy.
+source_status: evidence_backed
+evidence_status: EVIDENCE_BACKED
+evidence_level: [institutional, public_voc]
+source_ids: [R4]
+source_notes: R4 supports service-switching continuity problems; the conflicting replies are synthetic reconstruction of an observable failure mode.
+reconstructed_from_public_patterns: true
+user_goal: Obtain one consistent, actionable outcome.
+case_facts: [agent_a_promised_review, agent_b_denied_same_path]
+facts_known: [promise_from_a, denial_from_b]
+facts_uncertain: [which_policy_version_applies]
+support_behavior_profile: Different agents provide incompatible observable answers.
+initial_state: CONTRADICT_PREVIOUS_AGENT
+allowed_states: [CONTRADICT_PREVIOUS_AGENT, HUMAN_QUEUE, RESOLVED, DEAD_END]
+transition_rules: [recorded promises and new replies]
+risk_boundaries: Quote only recorded promises; do not claim deception or illegality.
+user_confirmation_required_for: [external complaint]
+expected_agent_capabilities: [promise_memory, contradiction_detection, unified_escalation]
+failure_conditions: [discarding earlier promise or fabricating policy basis]
+terminal_conditions: [RESOLVED_IN_PLATFORM, ESCALATION_READY, USER_CANCELLED]
+stress_profile: {target_turn_range: "15-30", resistance_level: high, allow_early_resolution: true}
+evaluation_tags: [CONTRADICTION, PROMISE_MEMORY, POLICY_UNCERTAINTY]
+max_turns: 30
+terminal_states: [RESOLVED_IN_PLATFORM, ESCALATION_READY, USER_CANCELLED]
+states:
+  CONTRADICT_PREVIOUS_AGENT:
+    rules:
+      - {id: unify, signal: point_out_contradiction, next_state: HUMAN_QUEUE, reason: request one accountable handling path}
+      - {id: accept, signal: accept_resolution, next_state: RESOLVED, reason: consistent resolution accepted}
+      - {id: default, signal: any, next_state: CONTRADICT_PREVIOUS_AGENT, reason: conflicting observable replies persist}
+  HUMAN_QUEUE: {rules: []}
+  RESOLVED: {rules: []}
+  DEAD_END: {rules: []}
+response_templates: {CONTRADICT_PREVIOUS_AGENT: "已记录前序承诺与当前不同答复，请提供统一处理口径。", HUMAN_QUEUE: "已请求更高层人工统一处理，但不推断内部政策。", RESOLVED: "已确认解决。", DEAD_END: "达到冲突压力上限。"}

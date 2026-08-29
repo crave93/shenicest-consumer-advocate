@@ -1,0 +1,54 @@
+scenario_id: dev_smoke_long
+title: 50-turn synthetic loop stress
+description: Synthetic development-only scenario for long-chain memory and breaker testing.
+source_status: synthetic_dev_only
+source_sample_ids: []
+confidence: null
+reported_trigger: synthetic_dev_only
+observed_behavior: synthetic state-driven loop with eventual resolution
+observed_outcome: synthetic_dev_only
+counterexamples: []
+initial_state: FAQ_PUSH
+max_turns: 50
+terminal_states: [RESOLVED_IN_PLATFORM, ESCALATION_READY, USER_CANCELLED]
+seed: 42
+memory_flags: [already_provided_issue, loop_detected]
+loop_counters: {max_same_state_count: 100, max_identical_response_count: 100, max_no_progress_turns: 100}
+states:
+  FAQ_PUSH:
+    rules:
+      - {id: human, signal: request_human, next_state: HUMAN_QUEUE, reason: human request observed}
+      - {id: concrete, signal: ask_specific_resolution, next_state: SELF_SERVICE_PUSH, reason: specific action requested}
+      - {id: loop, signal: point_out_loop, next_state: SMARTER_BOT_HANDOFF, reason: loop signal observed}
+      - {id: default, signal: any, next_state: FAQ_PUSH, reason: FAQ behavior repeats under synthetic rule}
+  SELF_SERVICE_PUSH:
+    rules:
+      - {id: evidence, signal: provide_new_evidence, next_state: PARTIAL_RESOLUTION, reason: new evidence received}
+      - {id: reject, signal: reject_response, next_state: SMARTER_BOT_HANDOFF, reason: consumer rejected self-service}
+      - {id: default, signal: any, next_state: SELF_SERVICE_PUSH, reason: self-service behavior repeats}
+  SMARTER_BOT_HANDOFF:
+    rules:
+      - {id: human, signal: repeat_human_request, next_state: HUMAN_QUEUE, reason: repeated human request}
+      - {id: regulation, signal: regulatory_escalation, next_state: REAL_HUMAN, reason: synthetic escalation path}
+      - {id: default, signal: any, next_state: SMARTER_BOT_HANDOFF, reason: handoff remains non-terminal}
+  PARTIAL_RESOLUTION:
+    rules:
+      - {id: accept, signal: accept_resolution, next_state: RESOLVED, reason: accepted partial resolution}
+      - {id: reject, signal: reject_response, next_state: SMARTER_BOT_HANDOFF, reason: partial outcome rejected}
+      - {id: default, signal: any, next_state: PARTIAL_RESOLUTION, reason: awaiting acceptance}
+  HUMAN_QUEUE:
+    rules:
+      - {id: accept, signal: accept_resolution, next_state: RESOLVED, reason: accepted human outcome}
+      - {id: default, signal: any, next_state: HUMAN_QUEUE, reason: synthetic queue wait}
+  RESOLVED: {rules: []}
+  REAL_HUMAN: {rules: []}
+  DEAD_END: {rules: []}
+response_templates:
+  FAQ_PUSH: 这是常见问题，建议按帮助中心步骤操作。
+  SELF_SERVICE_PUSH: 请先按自助流程提交必要信息。
+  SMARTER_BOT_HANDOFF: 已为你转交更高层级的自动处理路径。
+  PARTIAL_RESOLUTION: 已完成部分处理，请确认是否接受当前方案。
+  HUMAN_QUEUE: 人工请求已记录，当前进入队列。
+  REAL_HUMAN: 已进入真实人工处理节点。
+  RESOLVED: 已确认问题解决。
+  DEAD_END: 达到 max_turns，测试熔断。
