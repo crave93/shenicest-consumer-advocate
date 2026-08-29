@@ -47,6 +47,8 @@
 
 当前已经实测的是：**手机 APK 自身可以完成跨 App 操作**；但完整 AI Planner 闭环仍通过 **Windows DEV Proxy + `adb reverse`** 调用模型。因此，截至当前提交前状态，**拔掉数据线后仅靠手机移动网络完成完整 AI 决策闭环仍未验证**。目标产品架构是 `Android App → 公网 Backend/Model Gateway → 模型供应商`，届时手机可直接走移动网络/普通互联网，不依赖电脑、USB、ADB 或用户自行配置模型 Key；只有迁移并实测成功后才会把该能力标为已实现。
 
+新增已验证的共享脑基础：`SHARED_BRAIN_MVP = PASS`。共享 Policy Contract、最小 Case Memory、Android/Sandbox Adapter、Android 真实工程 Build 与 Android Adapter runtime smoke 均已通过，同时 Planner 参数化、Case Memory 三轮更新与 RoleSafety/CaseOutcome 回归 PASS，真实消息发送为 0。**这个 PASS 只证明共享合同、最小记忆和适配层已真实构建与运行验证，不代表完整复杂多轮共享 Agent 已验证。**
+
 ## 已验证 / 未验证边界
 
 ### 已验证
@@ -59,10 +61,12 @@
 - 中文输入；
 - 真实消息发送与 Verify；
 - Need User 的证据 / 决策边界与 Resume；
-- 1 个真实美团 Case 达到 `RESOLVED_IN_PLATFORM`。
+- 1 个真实美团 Case 达到 `RESOLVED_IN_PLATFORM`；
+- 共享 Policy Contract + 最小 Case Memory + Android/Sandbox Adapter 的真实 Android Build / runtime smoke。
 
 ### 尚未验证，不作完成声明
 
+- 完整复杂多轮共享 Consumer Agent / realistic Duel；
 - 拔掉数据线后仅靠手机网络完成完整 AI Planner 决策闭环；
 - 从“在等号里说一句话”到自动匹配订单、进入客服的完整一体化前半段；
 - 多个真实 Case 的稳定可重复性；
@@ -105,11 +109,13 @@
 
 这些结果证明的是**受控工程回归能力**，不能直接证明真实 Android Planner 已经能够处理所有复杂难缠客服。后续本地曾尝试构建更拟真的 Composite / Realistic Duel Arena，但人眼验收发现早期版本仍存在模板循环、双方逐轮因果耦合不足、Consumer 口吻过于 AI 化等问题，因此这些版本不作为最终已验证成果。
 
+当前已经补齐的是“同一个脑子的共享基础”：Sandbox 与真实 Android 已通过同一 Policy Contract、最小 Case Memory 语义和 Adapter 接口对齐，并在真实 Android 工程中完成 Build + Adapter runtime smoke。这解决了此前“两套完全不同 Consumer 脑子”的架构分叉风险，但**尚未证明完整复杂多轮策略本身已经共享并通过真实因果对抗**。
+
 更强的 Sandbox 证据只有在同时满足以下条件后才成立：
 
 1. 对面是有状态、多层、可 handoff 的 Support Simulator，而不是固定关卡或关键词模板；
 2. 等号每轮确实根据上一轮具体客服回复选择下一策略与真实消费者口吻的话术；
-3. Sandbox 与真实 Android 尽量复用同一 `ConsumerPolicy / Planner contract`、Case Memory schema 和 Agent Constitution / validators，只替换 Observation / Execution adapter；
+3. 最终 Duel **实际调用当前已经 VERIFIED 的共享 Policy Contract + 最小 Case Memory / Adapter 基础**，而不是另造 Sandbox 专用 Consumer 实现；
 4. 通过自动测试后还要通过参赛者的人眼因果审查。
 
 **Sandbox / Arena 不是真实美团，也不代表真实平台内部机制，更不能替代 real-platform multi-case stability。**
@@ -120,7 +126,7 @@
 
 1. 等号的高保真产品体验负责讲清用户如何发起、授权、查看关键进展、Need User、接收结果与还权；
 2. 真实美团 Case 以短暂 proof overlay / 结果卡证明核心机制在真实平台取得过业务结果；
-3. Sandbox 只有在更拟真的 Duel 版本通过“多层客服模拟 + 同一等号脑子 + 逐轮因果耦合 + 人眼验收”后，才作为策略可靠性证据进入主 Demo；若未通过，则只用作工程回归/压力测试附录，不包装成复杂客服对抗已完成。
+3. Sandbox 只有在更拟真的 Duel 版本通过“多层客服模拟 + 实际调用共享脑基础 + 逐轮因果耦合 + 人眼验收”后，才作为策略可靠性证据进入主 Demo；若未通过，则只用作工程回归/压力测试附录，不包装成复杂客服对抗已完成。
 
 Figma 灰模 / 高保真仍在最终收口，因此仓库不会把尚未验收的视觉稿或 Target UX 冒充当前工程能力。
 
