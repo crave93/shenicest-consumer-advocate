@@ -89,16 +89,27 @@
 
 真实开发中曾发生过一次角色反转事故；项目随后加入显式 speaker / actor / counterparty 合同与独立 `RoleSafetyValidator`，并保留回归证据。我们把失败和修复作为安全工程的一部分，而不是隐藏它。
 
-## Sandbox / Composite Adversarial Arena
+## Sandbox / 对抗测试的当前证据边界
 
-`sandbox/` 是独立的对抗与可靠性测试环境，用公开可观察客服行为重构循环回复、重复索资、身份不清、长等待、安抚无行动、证据请求、前后口径冲突与快速正常解决等条件，用于测试：
+公开仓库中的 `sandbox/` 当前应理解为 **regression / stress harness**，而不是“真实美团模拟器”或已经验收通过的双 Agent 缠斗产品。
 
-- Case Memory；
-- 策略切换；
+当前可严谨声称的 Phase 1/2 结果包括：
+
+- 受控状态机与长链运行；
+- trajectory / deterministic replay；
 - Need User → Resume；
-- Role / Tone Safety；
-- 长链与终态纪律；
-- deterministic replay。
+- 路径穷尽 → 升级包；
+- 合法终态纪律；
+- 部分 Role / Safety 回归不变量。
+
+这些结果证明的是**受控工程回归能力**，不能直接证明真实 Android Planner 已经能够处理所有复杂难缠客服。后续本地曾尝试构建更拟真的 Composite / Realistic Duel Arena，但人眼验收发现早期版本仍存在模板循环、双方逐轮因果耦合不足、Consumer 口吻过于 AI 化等问题，因此这些版本不作为最终已验证成果。
+
+更强的 Sandbox 证据只有在同时满足以下条件后才成立：
+
+1. 对面是有状态、多层、可 handoff 的 Support Simulator，而不是固定关卡或关键词模板；
+2. 等号每轮确实根据上一轮具体客服回复选择下一策略与真实消费者口吻的话术；
+3. Sandbox 与真实 Android 尽量复用同一 `ConsumerPolicy / Planner contract`、Case Memory schema 和 Agent Constitution / validators，只替换 Observation / Execution adapter；
+4. 通过自动测试后还要通过参赛者的人眼因果审查。
 
 **Sandbox / Arena 不是真实美团，也不代表真实平台内部机制，更不能替代 real-platform multi-case stability。**
 
@@ -108,7 +119,7 @@
 
 1. 等号的高保真产品体验负责讲清用户如何发起、授权、查看关键进展、Need User、接收结果与还权；
 2. 真实美团 Case 以短暂 proof overlay / 结果卡证明核心机制在真实平台取得过业务结果；
-3. Arena / Sandbox 只作为策略、安全与长链可靠性的压力测试证据。
+3. Sandbox 只有在更拟真的 Duel 版本通过“多层客服模拟 + 同一等号脑子 + 逐轮因果耦合 + 人眼验收”后，才作为策略可靠性证据进入主 Demo；若未通过，则只用作工程回归/压力测试附录，不包装成复杂客服对抗已完成。
 
 Figma 灰模 / 高保真仍在最终收口，因此仓库不会把尚未验收的视觉稿或 Target UX 冒充当前工程能力。
 
