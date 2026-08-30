@@ -76,6 +76,75 @@
 
 但该完整拔线手机网络闭环截至本次提交仍未实测通过，因此保持 `UNVERIFIED`。
 
+## Architecture / Tech Stack
+
+```text
+Android APK
+  └─ AccessibilityService + UI Tree / Screenshot Observation
+       └─ Windows DEV Proxy (local) → structured Planner result
+            └─ Case Memory / Policy Contract → RoleSafetyValidator
+                 └─ Executor action → Verify → Case outcome
+```
+
+当前仓库实际包含 Kotlin Android、AccessibilityService、ObservationBuilder、Planner、RoleSafetyValidator、Executor、Verify、Case outcome ontology，以及用于共享 Policy Contract / 最小 Case Memory 的 Android/Sandbox foundation。Sandbox 是合成的组件级回归工具，不是真实平台替代品。
+
+## Repository structure
+
+```text
+app/        Android application source, manifest, resources
+docs/       technical contracts and development notes
+evidence/   reviewed, sanitized evidence summaries
+sandbox/    synthetic support simulator and regression tests
+tools/      developer utilities and regression scripts
+```
+
+## Build / Setup / Run
+
+### Android app
+
+1. Clone this repository and open it in Android Studio.
+2. Allow Gradle Sync to use the versions declared in the project: Android Gradle Plugin `8.13.0`, Kotlin `2.2.21`, `compileSdk 37`, `targetSdk 36`, and `minSdk 24`.
+3. Run the `app` configuration or execute the Gradle task `:app:assembleDebug` from Android Studio. The expected APK is `app/build/outputs/apk/debug/app-debug.apk`.
+4. Install with `adb install -r app/build/outputs/apk/debug/app-debug.apk`, then launch the app from the device. Enable the app's Accessibility Service in Android system settings before executor flows.
+
+The Android project has no committed Gradle wrapper. A local build was **NOT VERIFIED in this audit** because this environment has Java 8 only and no Gradle executable; use a current Android Studio toolchain compatible with the declared AGP version.
+
+### Hackathon DEV Harness (optional)
+
+The complete Planner loop currently requires a Windows DEV Proxy and `adb reverse`; it is not the production architecture and is not the unplugged mobile AI loop:
+
+```powershell
+$env:DEEPSEEK_API_KEY = "<your key>"
+py -3 tools/deepseek_proxy.py
+adb reverse tcp:8765 tcp:8765
+```
+
+The key is read only from the Windows process environment. Never put a provider key in the APK, source tree, Git history, screenshots, or evidence. The proxy listens on `127.0.0.1:8765`.
+
+### Synthetic Sandbox
+
+The Sandbox needs Python and is synthetic development tooling only:
+
+```powershell
+cd sandbox
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+py -m pip install -e .
+py -m pytest
+```
+
+## Safety / Privacy
+
+- Case-level authorization is required; financial, identity, complaint, and other irreversible decisions return to the user.
+- `RoleSafetyValidator` checks actor/counterparty direction before sending; uncertain observation blocks sending.
+- Page content, OCR, and support text are treated as untrusted Observation.
+- API keys and local machine state are excluded by `.gitignore`; PII and private evidence are not part of the public package.
+
+## Hackathon
+
+SheNicest 2026 北京夏季千人烈变黑客松 · 软件 / 应用赛道「滴水穿石」
+赛事 Tag：`#shenicest-fission`
+
 ## Shared Brain / Sandbox 的准确边界
 
 ### Shared Brain｜VERIFIED foundation

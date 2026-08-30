@@ -1,5 +1,5 @@
 param(
-    [string]$Adb = 'C:\Users\wange\AppData\Local\Android\Sdk\platform-tools\adb.exe',
+    [string]$Adb = 'adb',
     [string]$Component = 'com.example.consumeradvocatespike/com.example.consumeradvocatespike.ExecutorAccessibilityService'
 )
 

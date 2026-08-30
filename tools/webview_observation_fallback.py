@@ -5,6 +5,7 @@ never sends, taps, or treats a UI dump as Product Acceptance evidence.
 """
 import json
 import re
+import shutil
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
@@ -12,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "debug" / "live_observation_webview_fallback.json"
 SCREENSHOT = ROOT / "debug" / "webview_fallback_diagnostic.png"
-ADB = r"C:\Users\wange\AppData\Local\Android\Sdk\platform-tools\adb.exe"
+ADB = shutil.which("adb") or "adb"
 TARGET = "com.sankuai.meituan"
 
 
